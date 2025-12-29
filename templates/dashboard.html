@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard | TaskFlow</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+  <header class="topbar">
+    <h2>TaskFlow</h2>
+    <a class="logout" href="/logout">Logout</a>
+  </header>
+
+  <div class="dashboard-card">
+    <div class="stats">
+      <div>
+        <h3>{{ total }}</h3>
+        <p>Total Tasks</p>
+      </div>
+      <div>
+        <h3>{{ done }}</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+
+    <form method="POST" class="task-form">
+      <input name="task" placeholder="Add a new task..." required>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul class="task-list">
+      {% for t in tasks %}
+      <li>
+        <span class="{% if t[2] %}done{% endif %}">
+          {{ t[1] }}
+        </span>
+        <div class="actions">
+          {% if not t[2] %}
+            <a href="/done/{{ t[0] }}">✔</a>
+          {% endif %}
+          <a href="/delete/{{ t[0] }}">✖</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>
